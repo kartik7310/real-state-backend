@@ -196,7 +196,7 @@ const PropertySchema = new Schema(
 
 //validations
 
-PropertySchema.pre("save", function (next) {
+PropertySchema.pre("save", async function () {
     if (this.listingType === "RESIDENTIAL") {
         this.commercial = undefined;
     }
@@ -204,8 +204,6 @@ PropertySchema.pre("save", function (next) {
     if (this.listingType === "COMMERCIAL") {
         this.residential = undefined;
     }
-
-    next();
 });
 
 export const Property = mongoose.model("Property", PropertySchema);
