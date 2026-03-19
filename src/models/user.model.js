@@ -9,6 +9,12 @@ const UserRole = {
     BUILDER: "BUILDER",
 };
 
+const UserStatus = {
+    PENDING: "PENDING",
+    APPROVED: "APPROVED",
+    REJECTED: "REJECTED",
+};
+
 const UserSchema = new Schema(
     {
         name: {
@@ -35,6 +41,19 @@ const UserSchema = new Schema(
             enum: Object.values(UserRole),
             required: true,
         },
+
+
+        status: {
+            type: String,
+            enum: Object.values(UserStatus),
+            default: UserStatus.PENDING,
+            index: true,
+        },
+
+        isEmailVerified: {
+            type: Boolean,
+            default: false,
+        },
     },
     {
         timestamps: true,
@@ -43,4 +62,4 @@ const UserSchema = new Schema(
 
 const User = mongoose.model("User", UserSchema);
 
-export { User, UserRole };
+export { User, UserRole, UserStatus };
