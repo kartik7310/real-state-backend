@@ -12,11 +12,14 @@ import {
 } from '../utils/emailUtils.js';
 
 const setTokenCookie = (res, token) => {
-  res.cookie('token', token, {
+  const isProduction = config.env === "production";
+
+  res.cookie("token", token, {
     httpOnly: true,
-    secure: config.env !== 'development',
-    sameSite: 'strict',
-    maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
+    path: "/",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 30 * 24 * 60 * 60 * 1000,
   });
 };
 

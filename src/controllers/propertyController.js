@@ -4,7 +4,6 @@ import { Property } from "../models/property.model.js";
 import logger from "../config/logger.js";
 import { uploadToImageKit } from "../utils/uploadfile.js";
 import { createPropertySchema } from "../validation-schemas/propertySchema.js";
-// ─── Controllers ─────────────────────────────────────────────────────────────
 
 // 1. Create Property (Full submission)
 export const createProperty = asyncHandler(async (req, res) => {

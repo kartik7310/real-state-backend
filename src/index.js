@@ -21,7 +21,7 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 const corsOptions = {
-  origin: "http://localhost:3000", // frontend URL
+  origin: config.clientUrl, // frontend URL
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 };
@@ -29,7 +29,7 @@ const corsOptions = {
 app.use(cors(corsOptions));
 // Request logging middleware
 app.use((req, res, next) => {
-  logger.info(`${req.method} ${req.url}`);
+  logger.info(`${req.method} ${req.url} - Origin: ${req.headers.origin}`);
   next();
 });
 

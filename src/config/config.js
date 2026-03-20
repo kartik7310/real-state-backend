@@ -1,6 +1,7 @@
 const config = {
   env: process.env.NODE_ENV || 'development',
   port: process.env.PORT || 5000,
+  clientUrl: process.env.CLIENT_URL,
   jwtSecret: process.env.JWT_SECRET,
   mongoUri: process.env.MONGODB_URI,
   EMAIL_HOST: process.env.EMAIL_HOST,
