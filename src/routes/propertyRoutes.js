@@ -2,8 +2,6 @@ import express from "express";
 import multer from "multer";
 import {
     createProperty,
-    updatePropertyStep,
-    publishProperty,
     uploadPropertyFiles,
     getProperties,
     getMyProperties,
@@ -28,8 +26,6 @@ router.use(authorize(UserRole.BUILDER));
 
 router.get("/my/all", getMyProperties);
 router.post("/", createProperty);
-router.put("/:id/step", updatePropertyStep);
-router.post("/:id/publish", publishProperty);
 router.post("/upload", upload.array("files", 10), uploadPropertyFiles);
 
 export default router;

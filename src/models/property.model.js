@@ -146,6 +146,7 @@ const PricingSchema = new Schema({
 
     expectedPrice: Number,
     maintenance: Number,
+    securityDeposit: Number,
 });
 
 //main schema
@@ -154,7 +155,7 @@ const PropertySchema = new Schema(
     {
         title: String,
 
-        builderId: {
+        userId: {
             type: Schema.Types.ObjectId,
             ref: "User",
             required: true,
