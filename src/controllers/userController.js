@@ -65,6 +65,7 @@ export const registerUser = asyncHandler(async (req, res) => {
       logger.info(`User registered and logged in: ${email}`);
       res.status(201).json({
         message: "User registered successfully",
+        token,
         user: { _id: user._id, name: user.name, email: user.email, role: user.role }
       });
     } else {
@@ -112,6 +113,7 @@ export const loginUser = asyncHandler(async (req, res) => {
     logger.info(`User logged in: ${email}`);
     res.json({
       message: "User logged in successfully",
+      token,
       _id: user._id,
       name: user.name,
       email: user.email,

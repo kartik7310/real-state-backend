@@ -1,5 +1,4 @@
 const config = {
-  env: process.env.NODE_ENV || 'development',
   port: process.env.PORT || 5000,
   clientUrl: process.env.CLIENT_URL,
   jwtSecret: process.env.JWT_SECRET,
