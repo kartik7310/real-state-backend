@@ -1,9 +1,9 @@
 
-import asyncHandler from "../utils/asyncHandler.js";
-import { Property } from "../models/property.model.js";
-import logger from "../config/logger.js";
-import { uploadToImageKit } from "../utils/uploadfile.js";
-import { createPropertySchema } from "../validation-schemas/propertySchema.js";
+import asyncHandler from "../../../utils/asyncHandler.js";
+import { Property } from "../../../models/property.model.js";
+import logger from "../../../config/logger.js";
+import { uploadToImageKit } from "../../../utils/uploadfile.js";
+import { createPropertySchema } from "../../../validation-schemas/propertySchema.js";
 
 // 1. Create Property (Full submission)
 export const createProperty = asyncHandler(async (req, res) => {
@@ -83,3 +83,4 @@ export const getPropertyById = asyncHandler(async (req, res) => {
 
     res.json(property);
 });
+

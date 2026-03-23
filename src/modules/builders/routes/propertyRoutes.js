@@ -7,8 +7,8 @@ import {
     getMyProperties,
     getPropertyById,
 } from "../controllers/propertyController.js";
-import { protect, authorize } from "../middleware/authMiddleware.js";
-import { UserRole } from "../models/user.model.js";
+import { protect, authorize } from "../../../middleware/authMiddleware.js";
+import { UserRole } from "../../../models/user.model.js";
 
 const router = express.Router();
 

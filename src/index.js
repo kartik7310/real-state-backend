@@ -7,7 +7,8 @@ import logger from './config/logger.js';
 import config from './config/config.js';
 import connectDB from './config/db.js';
 import userRoutes from './routes/userRoutes.js';
-import propertyRoutes from './routes/propertyRoutes.js';
+import propertyRoutes from './modules/builders/routes/propertyRoutes.js';
+import adminRoutes from './modules/admin/routes/dashbaordSummary.js';
 import { errorHandler } from './middleware/errorMiddleware.js';
 
 // Connect to Database
@@ -41,6 +42,7 @@ app.get('/', (req, res) => {
 // Routes
 app.use('/api/v1/auth', userRoutes);
 app.use('/api/v1/properties', propertyRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 app.use(errorHandler);
 
