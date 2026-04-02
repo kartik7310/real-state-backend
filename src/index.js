@@ -7,7 +7,7 @@ import logger from './config/logger.js';
 import config from './config/config.js';
 import connectDB from './config/db.js';
 import userRoutes from './routes/userRoutes.js';
-import propertyRoutes from './modules/builders/routes/propertyRoutes.js';
+import propertyRoutes from './modules/properties/routes/propertyRoutes.js';
 import adminRoutes from './modules/admin/routes/dashbaordSummary.js';
 import { errorHandler } from './middleware/errorMiddleware.js';
 

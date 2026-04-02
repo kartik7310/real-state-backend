@@ -6,7 +6,7 @@ import {
     getProperties,
     getMyProperties,
     getPropertyById,
-} from "../controllers/propertyController.js";
+} from "../propertyController.js";
 import { protect, authorize } from "../../../middleware/authMiddleware.js";
 import { UserRole } from "../../../models/user.model.js";
 
@@ -22,7 +22,7 @@ router.get("/:id", getPropertyById);
 
 // Protected Builder Routes
 router.use(protect);
-router.use(authorize(UserRole.BUILDER));
+router.use(authorize(UserRole.BUILDER, UserRole.SELLER));
 
 router.get("/my/all", getMyProperties);
 router.post("/", createProperty);
