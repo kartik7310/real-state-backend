@@ -1,6 +1,6 @@
 import asyncHandler from "../../../utils/asyncHandler.js";
 import { Property } from "../../../models/property.model.js";
-import { User } from "../../../models/user.model.js";
+import { User, UserRole } from "../../../models/user.model.js";
 import logger from "../../../config/logger.js";
 
 export const adminDashboard = asyncHandler(async (req, res) => {
@@ -9,6 +9,7 @@ export const adminDashboard = asyncHandler(async (req, res) => {
         totalBuilders,
         totalSellers,
         totalBuyers,
+        totalBrokers,
         totalProperties,
         listingTypeAnalytics,
         bhkAnalytics
@@ -16,12 +17,10 @@ export const adminDashboard = asyncHandler(async (req, res) => {
 
         User.countDocuments(),
 
-        User.countDocuments({ role: "BUILDER" }),
-
-        User.countDocuments({ role: "SELLER" }),
-
-        User.countDocuments({ role: "BUYER" }),
-
+        User.countDocuments({ role: UserRole.BUILDER }),
+        User.countDocuments({ role: UserRole.SELLER }),
+        User.countDocuments({ role: UserRole.BUYER }),
+        User.countDocuments({ role: UserRole.BROKER }),
         Property.countDocuments(),
 
         // Commercial vs Residential
@@ -76,6 +75,7 @@ export const adminDashboard = asyncHandler(async (req, res) => {
                 totalBuilders,
                 totalSellers,
                 totalBuyers,
+                totalBrokers,
                 totalProperties
             },
             listingTypeAnalytics,

@@ -7,6 +7,7 @@ const UserRole = {
     SELLER: "SELLER",
     BUYER: "BUYER",
     BUILDER: "BUILDER",
+    BROKER: "BROKER",
 };
 
 const UserStatus = {
