@@ -6,8 +6,9 @@ const UserRole = {
     SUPER_ADMIN: "SUPER_ADMIN",
     SELLER: "SELLER",
     BUYER: "BUYER",
-    BUILDER: "BUILDER",
     BROKER: "BROKER",
+    BUILDER: "BUILDER",
+
 };
 
 const UserStatus = {

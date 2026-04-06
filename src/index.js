@@ -9,6 +9,7 @@ import connectDB from './config/db.js';
 import userRoutes from './routes/userRoutes.js';
 import propertyRoutes from './modules/properties/routes/propertyRoutes.js';
 import adminRoutes from './modules/admin/routes/dashbaordSummary.js';
+import leadRoutes from './routes/lead.routes.js';
 import { errorHandler } from './middleware/errorMiddleware.js';
 
 // Connect to Database
@@ -23,7 +24,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 const corsOptions = {
   origin: config.clientUrl, // frontend URL
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   credentials: true
 };
 
@@ -43,6 +44,7 @@ app.get('/', (req, res) => {
 app.use('/api/v1/auth', userRoutes);
 app.use('/api/v1/properties', propertyRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/leads', leadRoutes);
 
 app.use(errorHandler);
 
