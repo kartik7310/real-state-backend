@@ -4,7 +4,7 @@ const { Schema } = mongoose;
 //listing type
 const LISTING_TYPE = ["RESIDENTIAL", "COMMERCIAL"];
 //status
-const STATUS = ["DRAFT", "PUBLISHED"];
+const STATUS = ["DRAFT", "LIVE", "SOLD", "PUBLISHED"];
 
 //common for both( residential and commercial)
 
@@ -155,7 +155,7 @@ const PropertySchema = new Schema(
     {
         title: String,
 
-        userId: {
+        createdBy: {
             type: Schema.Types.ObjectId,
             ref: "User",
             required: true,

@@ -22,7 +22,7 @@ export const createLead = asyncHandler(async (req, res) => {
 
     const lead = await Lead.create({
         propertyId,
-        ownerId: property.userId,
+        ownerId: property.createdBy,
         buyerName,
         buyerMobile,
         message,

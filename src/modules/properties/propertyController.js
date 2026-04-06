@@ -1,6 +1,7 @@
 
 import asyncHandler from "../../utils/asyncHandler.js";
 import { Property } from "../../models/property.model.js";
+import Lead from "../../models/lead.model.js";
 import logger from "../../config/logger.js";
 import { uploadToImageKit } from "../../utils/uploadfile.js";
 import { createPropertySchema } from "../../validation-schemas/propertySchema.js";
@@ -21,7 +22,7 @@ export const createProperty = asyncHandler(async (req, res) => {
 
     const propertyData = {
         ...result.data,
-        userId: req.user._id,
+        createdBy: req.user._id,
     };
 
     const property = await Property.create(propertyData);
@@ -71,7 +72,7 @@ export const getProperties = asyncHandler(async (req, res) => {
         limit = 30
     } = req.query;
 
-    const query = { status: "PUBLISHED" };
+    const query = { status: { $in: ["LIVE", "PUBLISHED"] } };
 
     // Basic Filters
     if (listingType) query.listingType = listingType;
@@ -118,7 +119,7 @@ export const getProperties = asyncHandler(async (req, res) => {
 
     const [properties, total] = await Promise.all([
         Property.find(query)
-            .populate("userId", "name email phone")
+            .populate("createdBy", "name email phone")
             .sort(sortOption)
             .skip(skip)
             .limit(Number(limit)),
@@ -136,14 +137,68 @@ export const getProperties = asyncHandler(async (req, res) => {
 
 // 4. Get my properties (Dashboard)
 export const getMyProperties = asyncHandler(async (req, res) => {
-    const { id } = req.params;
-    const properties = await Property.find({ userId: id }).sort({ createdAt: -1 });
-    res.json(properties);
+    const properties = await Property.find({ createdBy: req.user._id }).sort({ createdAt: -1 });
+
+    const propertiesWithLeads = await Promise.all(
+        properties.map(async (property) => {
+            const leadsCount = await Lead.countDocuments({ propertyId: property._id });
+            return {
+                ...property.toObject(),
+                leadsCount
+            };
+        })
+    );
+
+    res.json(propertiesWithLeads);
 });
 
-// 5. Get property by ID
+// 5. Update Property
+export const updateProperty = asyncHandler(async (req, res) => {
+    const property = await Property.findById(req.params.id);
+
+    if (!property) {
+        res.status(404);
+        throw new Error("Property not found");
+    }
+
+    // Check ownership
+    if (property.createdBy.toString() !== req.user._id.toString()) {
+        res.status(403);
+        throw new Error("Not authorized to update this property");
+    }
+
+    const updatedProperty = await Property.findByIdAndUpdate(
+        req.params.id,
+        { $set: req.body },
+        { new: true, runValidators: true }
+    );
+
+    res.json(updatedProperty);
+});
+
+// 6. Delete Property
+export const deleteProperty = asyncHandler(async (req, res) => {
+    const property = await Property.findById(req.params.id);
+
+    if (!property) {
+        res.status(404);
+        throw new Error("Property not found");
+    }
+
+    // Check ownership
+    if (property.createdBy.toString() !== req.user._id.toString()) {
+        res.status(403);
+        throw new Error("Not authorized to delete this property");
+    }
+
+    await Property.findByIdAndDelete(req.params.id);
+
+    res.json({ message: "Property removed successfully" });
+});
+
+// 7. Get property by ID
 export const getPropertyById = asyncHandler(async (req, res) => {
-    const property = await Property.findById(req.params.id).populate("userId", "name email");
+    const property = await Property.findById(req.params.id).populate("createdBy", "name email");
 
     if (!property) {
         res.status(404);
